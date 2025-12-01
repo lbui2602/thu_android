@@ -7,7 +7,8 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 
 class TaskAdapter(
-    private var taskList: List<Task>
+    private var taskList: List<Task>,
+    private val onLongDelete: (Task) -> Unit
 ) : RecyclerView.Adapter<TaskAdapter.TaskViewHolder>() {
 
     inner class TaskViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
@@ -34,6 +35,10 @@ class TaskAdapter(
         holder.tvDescription.text = task.description
         holder.tvCreatedAt.text = "Created at: ${task.createdAt}"
         holder.tvStatus.text = if (task.status == 1) "Done" else "Pending"
+        holder.itemView.setOnLongClickListener {
+            onLongDelete(task)
+            true
+        }
     }
 
     // 👉 cập nhật list khi refresh

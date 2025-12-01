@@ -72,7 +72,10 @@ class MainActivity : AppCompatActivity() {
 
     private fun loadAllTasks() {
         val tasks = db.getAllTasks()
-        adapter = TaskAdapter(tasks)
+        adapter = TaskAdapter(tasks,{
+            db.deleteTask(it.id)
+            loadAllTasks()
+        })
         recyclerView.adapter = adapter
     }
 }
